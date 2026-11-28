@@ -1296,6 +1296,8 @@ cd app && TASKFLOW_SECRET=sqe-taskflow-dev-key PORT=5050 ../.venv/bin/python app
 .venv/bin/python tests/test_whitebox.py
 
 # 4. Black-box execution (12 pass / 2 defects)
+#    Reset first: the suite uses the fixed username alex_dev.
+#    Stop the server, delete app/taskflow.db, restart the app.
 node tests/execute_blackbox_cases.js
 
 # 5. Selenium UI automation (4/4)

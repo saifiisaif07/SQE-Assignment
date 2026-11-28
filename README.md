@@ -124,6 +124,12 @@ start. To reset test data, stop the server and delete `app/taskflow.db`.
 
 Run the commands from the repository root with the server running on port 5050.
 
+> **Fresh-database note:** `tests/execute_blackbox_cases.js` uses the fixed username
+> `alex_dev` for the registration and lockout cases, so run it against a freshly seeded
+> database. Stop the server, delete `app/taskflow.db`, restart the app, then run the
+> script. The Selenium and Newman suites create unique/cleanup data and can be re-run
+> directly.
+
 ### Task 1–2 — Black-box and white-box
 
 ```bash
