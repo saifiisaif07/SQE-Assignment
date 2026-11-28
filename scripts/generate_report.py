@@ -40,7 +40,7 @@ def env(name: str, default: str) -> str:
 
 def load_team() -> dict[str, str]:
     team = {
-        "MEMBER1_NAME": "Saif ur Rehman",
+        "MEMBER1_NAME": "Saif",
         "MEMBER2_NAME": "Haris Malik",
         "MEMBER3_NAME": "Gulam Muhammad",
         "MEMBER1_ID": "—",

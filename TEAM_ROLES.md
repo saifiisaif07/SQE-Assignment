@@ -8,7 +8,7 @@
 
 | Member | Full name | Student ID | GitHub username | Assigned branch |
 |---|---|---|---|---|
-| Member 1 | `Saif ur Rehman` | `{{MEMBER1_ID}}` | `{{MEMBER1_GITHUB}}` | `feature/blackbox-whitebox-testing` |
+| Member 1 | `Saif` | `{{MEMBER1_ID}}` | `{{MEMBER1_GITHUB}}` | `feature/blackbox-whitebox-testing` |
 | Member 2 | `Haris Malik` | `{{MEMBER2_ID}}` | `{{MEMBER2_GITHUB}}` | `feature/selenium-postman-automation` |
 | Member 3 | `Gulam Muhammad` | `{{MEMBER3_ID}}` | `{{MEMBER3_GITHUB}}` | `feature/jmeter-performance-and-report` |
 
@@ -92,8 +92,8 @@ Add the GitHub links after pushing:
 
 | Member | Branch | Pull request | Review approved by |
 |---|---|---|---|
-| `Saif ur Rehman` | `feature/blackbox-whitebox-testing` | `{{MEMBER1_PR_URL}}` | `Gulam Muhammad` |
-| `Haris Malik` | `feature/selenium-postman-automation` | `{{MEMBER2_PR_URL}}` | `Saif ur Rehman` |
+| `Saif` | `feature/blackbox-whitebox-testing` | `{{MEMBER1_PR_URL}}` | `Gulam Muhammad` |
+| `Haris Malik` | `feature/selenium-postman-automation` | `{{MEMBER2_PR_URL}}` | `Saif` |
 | `Gulam Muhammad` | `feature/jmeter-performance-and-report` | `{{MEMBER3_PR_URL}}` | `Haris Malik` |
 
 The local repository already contains three feature branches and merge commits so that the

@@ -8,7 +8,7 @@ member owns, and what must not be touched.
 
 | # | Name | Role | Assigned branch | Tasks |
 |---|---|---|---|---|
-| 1 | **Saif ur Rehman** | Black-box & white-box test lead | `feature/blackbox-whitebox-testing` | Task 1, Task 2, Task 3 |
+| 1 | **Saif** | Black-box & white-box test lead | `feature/blackbox-whitebox-testing` | Task 1, Task 2, Task 3 |
 | 2 | **Haris Malik** | Automation engineer (UI + API) | `feature/selenium-postman-automation` | Task 4, Task 5 |
 | 3 | **Gulam Muhammad** | Performance, documentation & integration lead | `feature/jmeter-performance-and-report` | Task 6, Task 7, Task 8 |
 
@@ -24,7 +24,7 @@ task CRUD, search/filtering, approval/capacity policy and a REST API. The full r
 2. Run `git config user.name` and `git branch --show-current`.
 3. Match the person to one of the three members above.
    - If the name is not recognized, **ask exactly**:
-     > Which member are you: 1) Saif ur Rehman, 2) Haris Malik, or 3) Gulam Muhammad?
+     > Which member are you: 1) Saif, 2) Haris Malik, or 3) Gulam Muhammad?
    - Do not guess and do not work for more than one member in the same session.
 4. Switch to that member's assigned branch:
    ```bash
@@ -73,7 +73,7 @@ Health check: `curl http://127.0.0.1:5050/api/health`.
 
 ---
 
-## 4. Member 1 — Saif ur Rehman
+## 4. Member 1 — Saif
 
 **Role:** Black-box & white-box test lead
 **Branch:** `feature/blackbox-whitebox-testing`
@@ -213,7 +213,7 @@ libreoffice --headless --convert-to pdf --outdir report \
 
 Paste the matching line when starting a session:
 
-- **Saif:** `I am Saif ur Rehman. Read AGENTS.md, switch to feature/blackbox-whitebox-testing, and continue Task 1–3. Do not touch other members' files.`
+- **Saif:** `I am Saif. Read AGENTS.md, switch to feature/blackbox-whitebox-testing, and continue Task 1–3. Do not touch other members' files.`
 - **Haris:** `I am Haris Malik. Read AGENTS.md, switch to feature/selenium-postman-automation, and continue Task 4–5. Do not touch other members' files.`
 - **Gulam:** `I am Gulam Muhammad. Read AGENTS.md, switch to feature/jmeter-performance-and-report, and continue Task 6–8. Do not touch other members' files.`
 
