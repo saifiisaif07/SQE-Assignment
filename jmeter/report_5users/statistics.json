@@ -1,0 +1,34 @@
+{
+  "GET /api/tasks" : {
+    "transaction" : "GET /api/tasks",
+    "sampleCount" : 1000,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 2.2659999999999982,
+    "medianResTime" : 2.0,
+    "minResTime" : 1.0,
+    "maxResTime" : 26.0,
+    "pct1ResTime" : 3.0,
+    "pct2ResTime" : 3.0,
+    "pct3ResTime" : 4.0,
+    "throughput" : 519.7505197505197,
+    "receivedKBytesPerSec" : 1358.2542879417879,
+    "sentKBytesPerSec" : 63.953677234927234
+  },
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 1000,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 2.2659999999999982,
+    "medianResTime" : 2.0,
+    "minResTime" : 1.0,
+    "maxResTime" : 26.0,
+    "pct1ResTime" : 3.0,
+    "pct2ResTime" : 3.0,
+    "pct3ResTime" : 4.0,
+    "throughput" : 519.7505197505197,
+    "receivedKBytesPerSec" : 1358.2542879417879,
+    "sentKBytesPerSec" : 63.953677234927234
+  }
+}
