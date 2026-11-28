@@ -1,12 +1,12 @@
-[2026-11-28T13:43:26.012Z] Starting Selenium Test 1 (TC-01): Valid Registration & Login
-[2026-11-28T13:43:27.140Z] Saved screenshot: /home/saif/Downloads/sqe_ass#03/selenium_tests/screenshots/01_tc01_login_dashboard.png
-[2026-11-28T13:43:27.140Z] PASS: TC-01 Valid Registration & Login
-[2026-11-28T13:43:27.260Z] Starting Selenium Test 2 (TC-02): Invalid Short Password Registration
-[2026-11-28T13:43:27.629Z] Saved screenshot: /home/saif/Downloads/sqe_ass#03/selenium_tests/screenshots/02_tc02_short_password_error.png
-[2026-11-28T13:43:27.629Z] PASS: TC-02 Negative Short Password Validation
-[2026-11-28T13:43:27.629Z] Starting Selenium Test 3 (TC-09/10): 3 Failed Logins Lockout & Unlock
-[2026-11-28T13:43:29.127Z] Saved screenshot: /home/saif/Downloads/sqe_ass#03/selenium_tests/screenshots/03_tc09_account_locked.png
-[2026-11-28T13:43:29.562Z] PASS: TC-09/10 Account Lockout & Unlock Transition
-[2026-11-28T13:43:29.562Z] Starting Selenium Test 4 (TC-11/12): Task CRUD & Search Workflow
-[2026-11-28T13:43:30.636Z] Saved screenshot: /home/saif/Downloads/sqe_ass#03/selenium_tests/screenshots/04_tc11_task_crud_search.png
-[2026-11-28T13:43:31.173Z] PASS: TC-11/12 Task CRUD, Status Update & Search E2E
+[2026-11-28T19:14:30.558Z] Starting Selenium Test 1 (TC-01): Valid Registration & Login
+[2026-11-28T19:14:32.615Z] Saved screenshot: /home/harismalik/Downloads/SqeAss#03/SQE-Assignment/selenium_tests/screenshots/01_tc01_login_dashboard.png
+[2026-11-28T19:14:32.615Z] PASS: TC-01 Valid Registration & Login
+[2026-11-28T19:14:32.768Z] Starting Selenium Test 2 (TC-02): Invalid Short Password Registration
+[2026-11-28T19:14:33.261Z] Saved screenshot: /home/harismalik/Downloads/SqeAss#03/SQE-Assignment/selenium_tests/screenshots/02_tc02_short_password_error.png
+[2026-11-28T19:14:33.262Z] PASS: TC-02 Negative Short Password Validation
+[2026-11-28T19:14:33.262Z] Starting Selenium Test 3 (TC-09/10): 3 Failed Logins Lockout & Unlock
+[2026-11-28T19:14:35.406Z] Saved screenshot: /home/harismalik/Downloads/SqeAss#03/SQE-Assignment/selenium_tests/screenshots/03_tc09_account_locked.png
+[2026-11-28T19:14:35.937Z] PASS: TC-09/10 Account Lockout & Unlock Transition
+[2026-11-28T19:14:35.938Z] Starting Selenium Test 4 (TC-11/12): Task CRUD & Search Workflow
+[2026-11-28T19:14:37.000Z] Saved screenshot: /home/harismalik/Downloads/SqeAss#03/SQE-Assignment/selenium_tests/screenshots/04_tc11_task_crud_search.png
+[2026-11-28T19:14:37.965Z] PASS: TC-11/12 Task CRUD, Status Update & Search E2E

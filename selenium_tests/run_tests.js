@@ -11,6 +11,9 @@ const { Builder, By, until } = require("selenium-webdriver");
 const chrome = require("selenium-webdriver/chrome");
 
 const BASE_URL = process.env.TASKFLOW_URL || "http://127.0.0.1:5050";
+// Overridable so the suite also runs where Chrome ships as `google-chrome`.
+const CHROME_BINARY = process.env.CHROME_BINARY || "/usr/bin/chromium";
+const CHROME_DRIVER = process.env.CHROME_DRIVER || "/usr/bin/chromedriver";
 const SCREENSHOT_DIR = path.join(__dirname, "screenshots");
 const LOG_FILE = path.join(__dirname, "selenium_execution.log");
 
@@ -62,7 +65,7 @@ async function runSuite() {
   process.env.XDG_CONFIG_HOME = xdgCfg;
   process.env.XDG_CACHE_HOME = xdgCache;
   const options = new chrome.Options();
-  options.setChromeBinaryPath("/usr/bin/chromium");
+  options.setChromeBinaryPath(CHROME_BINARY);
   options.addArguments(
     "--headless=new",
     "--no-sandbox",
@@ -72,7 +75,7 @@ async function runSuite() {
     "--window-size=1366,900"
   );
 
-  const service = new chrome.ServiceBuilder("/usr/bin/chromedriver");
+  const service = new chrome.ServiceBuilder(CHROME_DRIVER);
   const driver = await new Builder()
     .forBrowser("chrome")
     .setChromeOptions(options)
