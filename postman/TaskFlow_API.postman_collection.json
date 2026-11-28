@@ -1,0 +1,217 @@
+{
+  "info": {
+    "name": "TaskFlow REST API Tests",
+    "_postman_id": "a3f9b2c1-7d4e-4c9a-9f1a-000000000001",
+    "description": "SQE Assignment 3 - Task 5: REST API test collection covering GET, POST, PUT, DELETE, positive & negative assertions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://127.0.0.1:5050" },
+    { "key": "task_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Health Check (GET /api/health)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Health payload reports status ok and numeric task_count', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.status).to.eql('ok');",
+              "    pm.expect(body.service).to.eql('TaskFlow API');",
+              "    pm.expect(body.task_count).to.be.a('number');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/health"
+      }
+    },
+    {
+      "name": "2. Authenticate Demo Member (POST /api/auth/login)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Login returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Authenticated user metadata matches demo_user', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.message).to.eql('Login successful');",
+              "    pm.expect(body.user.username).to.eql('demo_user');",
+              "    pm.expect(body.user.role).to.eql('Member');",
+              "    pm.expect(body.user.status).to.eql('Active');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"demo_user\",\n  \"password\": \"Pass@123\"\n}"
+        },
+        "url": "{{base_url}}/api/auth/login"
+      }
+    },
+    {
+      "name": "3. Create Critical Task (POST /api/tasks - Positive)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Task created with 201 Created', function () {",
+              "    pm.response.to.have.status(201);",
+              "});",
+              "pm.test('Decision table sets Pending Review for Member + Critical', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.task.title).to.eql('Postman API Verification');",
+              "    pm.expect(body.task.priority).to.eql('Critical');",
+              "    pm.expect(body.task.approval_status).to.eql('Pending Review');",
+              "    pm.expect(body.task.capacity_flag).to.eql('Normal');",
+              "    pm.collectionVariables.set('task_id', body.task.id);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Postman API Verification\",\n  \"description\": \"Created via Newman/Postman test run\",\n  \"priority\": \"Critical\",\n  \"status\": \"Todo\",\n  \"estimated_hours\": 10,\n  \"due_date\": \"2026-12-20\"\n}"
+        },
+        "url": "{{base_url}}/api/tasks"
+      }
+    },
+    {
+      "name": "4. Create Task with Invalid Hours (POST /api/tasks - Negative)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Invalid hours rejected with 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "pm.test('Validation error mentions 1 to 40 range', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.include('between 1 and 40');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Out of Bounds Hours Task\",\n  \"priority\": \"Medium\",\n  \"estimated_hours\": 99\n}"
+        },
+        "url": "{{base_url}}/api/tasks"
+      }
+    },
+    {
+      "name": "5. Update Task Status & Hours (PUT /api/tasks/{{task_id}})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Update returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Updated status and High Load flag are persisted', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.task.status).to.eql('In Progress');",
+              "    pm.expect(body.task.estimated_hours).to.eql(25);",
+              "    pm.expect(body.task.capacity_flag).to.eql('High Load');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\",\n  \"estimated_hours\": 25\n}"
+        },
+        "url": "{{base_url}}/api/tasks/{{task_id}}"
+      }
+    },
+    {
+      "name": "6. Delete Created Task (DELETE /api/tasks/{{task_id}})",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Delete returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response confirms deleted_id', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.message).to.eql('Task deleted');",
+              "    pm.expect(body.deleted_id).to.eql(pm.collectionVariables.get('task_id'));",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{base_url}}/api/tasks/{{task_id}}"
+      }
+    },
+    {
+      "name": "7. Verify Deleted Task Not Found (GET /api/tasks/{{task_id}} - Negative)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Deleted task returns 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test('Error message confirms Task not found', function () {",
+              "    const body = pm.response.json();",
+              "    pm.expect(body.error).to.eql('Task not found');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{base_url}}/api/tasks/{{task_id}}"
+      }
+    }
+  ]
+}
