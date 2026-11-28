@@ -1,0 +1,114 @@
+[
+  {
+    "id": "TC-01",
+    "tech": "Equivalence Partitioning",
+    "input": "username=alex_dev, email=alex_dev@taskflow.local, pass=Pass@123, role=Member",
+    "expected": "Redirect to /login with success confirmation",
+    "actual": "Registration successful! Please sign in.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-02",
+    "tech": "Equivalence Partitioning",
+    "input": "username=short_pw_user, password=12345 (5 chars)",
+    "expected": "Reject registration with min-6 password error",
+    "actual": "Password must be at least 6 characters long.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-03",
+    "tech": "Boundary Value Analysis",
+    "input": "estimated_hours=1 (min) and estimated_hours=40 (max)",
+    "expected": "Both boundary tasks created with success message",
+    "actual": "Task created successfully. | Task created successfully.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-04",
+    "tech": "Boundary Value Analysis",
+    "input": "estimated_hours=0 (below min 1)",
+    "expected": "Reject with error: Estimated hours must be between 1 and 40.",
+    "actual": "Estimated hours must be between 1 and 40.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-05",
+    "tech": "Boundary Value Analysis",
+    "input": "title=101 'A' characters (spec max: 100)",
+    "expected": "Reject task creation with max-100-char validation error",
+    "actual": "App accepted and saved 101-char title: \"Task created successfully.\"",
+    "status": "FAIL"
+  },
+  {
+    "id": "TC-06",
+    "tech": "Decision Table Testing",
+    "input": "Role=Manager, Priority=Critical, Hours=25",
+    "expected": "approval_status=Auto-Approved, capacity_flag=High Load",
+    "actual": "DT Manager Critical Over20 | Critical | Todo | Auto-Approved | High Load",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-07",
+    "tech": "Decision Table Testing",
+    "input": "Role=Member, Priority=Critical, Hours=12",
+    "expected": "approval_status=Pending Review, capacity_flag=Normal",
+    "actual": "DT Member Critical Under20 | Critical | Todo | Pending Review",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-08",
+    "tech": "Decision Table Testing",
+    "input": "Role=Member, Priority=Medium, Hours=8",
+    "expected": "approval_status=Auto-Approved, capacity_flag=Normal",
+    "actual": "DT Member Medium Normal | Medium | Todo | Auto-Approved",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-09",
+    "tech": "State Transition Testing",
+    "input": "alex_dev: 3 wrong passwords then valid Pass@123",
+    "expected": "Transition to Locked; valid password rejected with lock message",
+    "actual": "Account locked after 3 failed login attempts. Please unlock your account.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-10",
+    "tech": "State Transition Testing",
+    "input": "alex_dev: Click Unlock then login with Pass@123",
+    "expected": "Transition to Active; login succeeds",
+    "actual": "Account 'alex_dev' unlocked. You may now log in. | Logged in as alex_dev (Member)",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-11",
+    "tech": "Scenario-Based Testing",
+    "input": "Create 'Scenario Lifecycle Task' -> Update to In Progress -> Delete",
+    "expected": "Task created, updated to In Progress, then deleted cleanly",
+    "actual": "Task updated successfully. | Task deleted.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-12",
+    "tech": "Scenario-Based Testing",
+    "input": "q='REST API', priority='High'",
+    "expected": "Only 'Design REST API Endpoints' displayed (count=1)",
+    "actual": "Visible count=1; contains target=true",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-13",
+    "tech": "Error Guessing",
+    "input": "title='   ' (whitespace only)",
+    "expected": "Reject blank/whitespace title with min-3-char error",
+    "actual": "Task title must be at least 3 characters long.",
+    "status": "PASS"
+  },
+  {
+    "id": "TC-14",
+    "tech": "Error Guessing",
+    "input": "Search query q='%' (no task contains '%')",
+    "expected": "Display 0 tasks ('No tasks match the current filters.')",
+    "actual": "Returned 9 tasks because SQLite LIKE did not escape '%'",
+    "status": "FAIL"
+  }
+]
