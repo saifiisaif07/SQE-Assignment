@@ -22,7 +22,8 @@ matrix. In short:
 | Member 2 | Automation engineer (Selenium + Postman) | `feature/selenium-postman-automation` |
 | Member 3 | Performance, documentation & integration | `feature/jmeter-performance-and-report` |
 
-> Fill in the real names with `bash scripts/team_setup.sh` before submission.
+> The names are set in `TEAM_ROLES.md` and `team.env`. Add student IDs / GitHub usernames with
+> `bash scripts/team_setup.sh` if needed.
 
 ---
 

@@ -1,16 +1,16 @@
 # TEAM ROLES — TaskFlow SQE Assignment 3
 
-> **Before you submit:** fill in the names below. You can either edit the table by hand or run
-> `bash scripts/team_setup.sh`, which asks for the three names, student IDs and GitHub usernames,
-> writes them into this file, and creates `team.env` for regenerating the report with real names.
+> **Names are already set** in the table below. Add the student IDs and GitHub usernames, or run
+> `bash scripts/team_setup.sh` to update all fields; it also writes `team.env`, which the report
+> generator reads.
 
 ## 1. Who is on the team?
 
 | Member | Full name | Student ID | GitHub username | Assigned branch |
 |---|---|---|---|---|
-| Member 1 | `{{MEMBER1_NAME}}` | `{{MEMBER1_ID}}` | `{{MEMBER1_GITHUB}}` | `feature/blackbox-whitebox-testing` |
-| Member 2 | `{{MEMBER2_NAME}}` | `{{MEMBER2_ID}}` | `{{MEMBER2_GITHUB}}` | `feature/selenium-postman-automation` |
-| Member 3 | `{{MEMBER3_NAME}}` | `{{MEMBER3_ID}}` | `{{MEMBER3_GITHUB}}` | `feature/jmeter-performance-and-report` |
+| Member 1 | `Saif ur Rehman` | `{{MEMBER1_ID}}` | `{{MEMBER1_GITHUB}}` | `feature/blackbox-whitebox-testing` |
+| Member 2 | `Haris Malik` | `{{MEMBER2_ID}}` | `{{MEMBER2_GITHUB}}` | `feature/selenium-postman-automation` |
+| Member 3 | `Gulam Muhammad` | `{{MEMBER3_ID}}` | `{{MEMBER3_GITHUB}}` | `feature/jmeter-performance-and-report` |
 
 **Questions the team must answer before starting**
 
@@ -92,9 +92,9 @@ Add the GitHub links after pushing:
 
 | Member | Branch | Pull request | Review approved by |
 |---|---|---|---|
-| `{{MEMBER1_NAME}}` | `feature/blackbox-whitebox-testing` | `{{MEMBER1_PR_URL}}` | `{{MEMBER3_NAME}}` |
-| `{{MEMBER2_NAME}}` | `feature/selenium-postman-automation` | `{{MEMBER2_PR_URL}}` | `{{MEMBER1_NAME}}` |
-| `{{MEMBER3_NAME}}` | `feature/jmeter-performance-and-report` | `{{MEMBER3_PR_URL}}` | `{{MEMBER2_NAME}}` |
+| `Saif ur Rehman` | `feature/blackbox-whitebox-testing` | `{{MEMBER1_PR_URL}}` | `Gulam Muhammad` |
+| `Haris Malik` | `feature/selenium-postman-automation` | `{{MEMBER2_PR_URL}}` | `Saif ur Rehman` |
+| `Gulam Muhammad` | `feature/jmeter-performance-and-report` | `{{MEMBER3_PR_URL}}` | `Haris Malik` |
 
 The local repository already contains three feature branches and merge commits so that the
 contribution history is visible with `git log --graph --oneline --all`.
