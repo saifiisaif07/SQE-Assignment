@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign In - TaskFlow{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <h1>Sign in to TaskFlow</h1>
+  <p class="subtitle">Manage sprint tasks, approvals, and team workload.</p>
+
+  <form method="POST" action="{{ url_for('login_page') }}" id="login-form">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" value="{{ username or '' }}" placeholder="e.g. demo_user" required>
+
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+    <button type="submit" class="btn btn-primary full-width" id="login-submit">Sign In</button>
+  </form>
+
+  <form method="POST" action="{{ url_for('unlock_page') }}" class="unlock-box" id="unlock-form">
+    <input type="hidden" name="username" id="unlock-username" value="{{ username or 'demo_user' }}">
+    <button type="submit" class="btn btn-link" id="unlock-btn">Account locked? Unlock account</button>
+  </form>
+
+  <p class="auth-footer">
+    New here? <a href="{{ url_for('register_page') }}" id="go-register">Create an account</a>
+  </p>
+  <div class="demo-hint">
+    Demo Member: <code>demo_user</code> / <code>Pass@123</code> &bull;
+    Manager: <code>lead_manager</code> / <code>Admin@123</code>
+  </div>
+</section>
+{% endblock %}

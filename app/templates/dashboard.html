@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TaskFlow{% endblock %}
+{% block content %}
+<section class="summary-grid">
+  <div class="stat-card">
+    <span class="stat-label">Visible Tasks</span>
+    <strong class="stat-value" id="stat-count">{{ tasks|length }}</strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Active Sprint Hours</span>
+    <strong class="stat-value" id="stat-hours">{{ workload.total_hours }}h / 40h</strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">High-Risk Tasks</span>
+    <strong class="stat-value" id="stat-risk">{{ workload.high_risk_count }}</strong>
+  </div>
+  <div class="stat-card">
+    <span class="stat-label">Sprint Health</span>
+    <strong class="stat-value badge-health badge-{{ workload.sprint_status|lower }}" id="stat-health">{{ workload.sprint_status }}</strong>
+  </div>
+</section>
+
+<section class="workspace-grid">
+  <div class="card">
+    <h2>Create New Task</h2>
+    <form method="POST" action="{{ url_for('create_task_ui') }}" id="create-task-form" novalidate>
+      <label for="task-title">Title (3-100 chars)</label>
+      <input type="text" id="task-title" name="title" placeholder="Implement payment validation" required>
+
+      <label for="task-desc">Description</label>
+      <textarea id="task-desc" name="description" rows="2" placeholder="Optional details..."></textarea>
+
+      <div class="row-2">
+        <div>
+          <label for="task-priority">Priority</label>
+          <select id="task-priority" name="priority">
+            {% for p in priorities %}
+              <option value="{{ p }}" {% if p == 'Medium' %}selected{% endif %}>{{ p }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="task-hours">Estimated Hours (1-40)</label>
+          <input type="number" id="task-hours" name="estimated_hours" value="4" required>
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label for="task-status">Status</label>
+          <select id="task-status" name="status">
+            {% for s in statuses %}
+              <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div>
+          <label for="task-due">Due Date</label>
+          <input type="date" id="task-due" name="due_date" value="2026-12-15">
+        </div>
+      </div>
+
+      <button type="submit" class="btn btn-primary full-width" id="create-task-btn">Add Task</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="list-header">
+      <h2>Sprint Tasks</h2>
+      <form method="GET" action="{{ url_for('dashboard') }}" class="filter-bar" id="filter-form">
+        <input type="text" id="search-input" name="q" value="{{ q }}" placeholder="Search tasks...">
+        <select id="filter-status" name="status">
+          <option value="">All Statuses</option>
+          {% for s in statuses %}
+            <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <select id="filter-priority" name="priority">
+          <option value="">All Priorities</option>
+          {% for p in priorities %}
+            <option value="{{ p }}" {% if priority_filter == p %}selected{% endif %}>{{ p }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-secondary" id="filter-btn">Filter</button>
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline" id="reset-filter-btn">Reset</a>
+      </form>
+    </div>
+
+    {% if tasks %}
+    <div class="task-list" id="task-list">
+      {% for t in tasks %}
+      <div class="task-item" data-task-id="{{ t.id }}">
+        <div class="task-main">
+          <div class="task-title-row">
+            <strong class="task-title">{{ t.title }}</strong>
+            <span class="pill pill-priority-{{ t.priority|lower }}">{{ t.priority }}</span>
+            <span class="pill pill-status">{{ t.status }}</span>
+            <span class="pill pill-approval">{{ t.approval_status }}</span>
+            {% if t.capacity_flag == 'High Load' %}
+              <span class="pill pill-warn">High Load</span>
+            {% endif %}
+          </div>
+          {% if t.description %}
+            <p class="task-desc">{{ t.description }}</p>
+          {% endif %}
+          <div class="task-meta">
+            <span>Est: <strong>{{ t.estimated_hours }}h</strong></span>
+            {% if t.due_date %}<span>Due: {{ t.due_date }}</span>{% endif %}
+            <span>ID: #{{ t.id }}</span>
+          </div>
+        </div>
+        <div class="task-actions">
+          <form method="POST" action="{{ url_for('update_task_ui', task_id=t.id) }}" class="inline-edit-form">
+            <input type="hidden" name="title" value="{{ t.title }}">
+            <input type="hidden" name="description" value="{{ t.description }}">
+            <input type="hidden" name="priority" value="{{ t.priority }}">
+            <input type="hidden" name="estimated_hours" value="{{ t.estimated_hours }}">
+            <input type="hidden" name="due_date" value="{{ t.due_date }}">
+            <select name="status" class="status-select" aria-label="Task status">
+              {% for s in statuses %}
+                <option value="{{ s }}" {% if t.status == s %}selected{% endif %}>{{ s }}</option>
+              {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-small btn-secondary">Update</button>
+          </form>
+          <form method="POST" action="{{ url_for('delete_task_ui', task_id=t.id) }}">
+            <button type="submit" class="btn btn-small btn-danger delete-task-btn">Delete</button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+      <p class="empty-state" id="empty-state">No tasks match the current filters.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

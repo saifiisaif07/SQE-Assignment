@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+.tools/
+__pycache__/
+*.pyc
+*.db
+*.sqlite
+*.log
+!selenium_tests/selenium_execution.log
+team.env

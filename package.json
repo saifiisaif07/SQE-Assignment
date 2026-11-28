@@ -1,0 +1,14 @@
+{
+  "name": "sqe-assignment-3-taskflow",
+  "version": "1.0.0",
+  "description": "SQE Assignment 3 - TaskFlow Web Application, Selenium & Postman/Newman Test Suite",
+  "main": "selenium_tests/run_tests.js",
+  "scripts": {
+    "test:selenium": "node selenium_tests/run_tests.js",
+    "test:api": "newman run postman/TaskFlow_API.postman_collection.json --reporters cli,json --reporter-json-export postman/newman_results.json"
+  },
+  "dependencies": {
+    "newman": "^6.2.1",
+    "selenium-webdriver": "^4.27.0"
+  }
+}
