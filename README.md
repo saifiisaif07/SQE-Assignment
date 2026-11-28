@@ -1,7 +1,7 @@
 # TaskFlow — SE3002 Software Quality Engineering Assignment 3
 
 TaskFlow is a small Flask + SQLite task-management web application built for the SQE
-Assignment 3. It supports user registration and login, account lockout/unlock, task CRUD,
+Assignment 3. Repository: <https://github.com/saifiisaif07/SQE-Assignment>. It supports user registration and login, account lockout/unlock, task CRUD,
 search/filtering, a decision-table approval/capacity policy, sprint workload calculation and
 a REST API.
 
@@ -230,7 +230,7 @@ git branch -a
 To publish and create the real pull requests:
 
 ```bash
-git remote add origin https://github.com/<owner>/<repo>.git
+git remote add origin https://github.com/saifiisaif07/SQE-Assignment.git
 git push -u origin main
 git push -u origin feature/blackbox-whitebox-testing \
                  feature/selenium-postman-automation \

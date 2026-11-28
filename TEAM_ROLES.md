@@ -53,7 +53,7 @@ assignments are recorded in [`PULL_REQUESTS.md`](PULL_REQUESTS.md).
 
 ```bash
 # 1. Clone the repository and create your branch
-git clone <GITHUB_REPOSITORY_URL>
+git clone https://github.com/saifiisaif07/SQE-Assignment.git
 cd <repository>
 git switch -c feature/<your-area>        # use the branch name in the table above
 
