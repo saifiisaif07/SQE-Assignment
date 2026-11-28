@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" width="760" height="720" font-family="system-ui, -apple-system, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+  </defs>
+  <rect width="760" height="720" fill="#ffffff" rx="10" stroke="#e2e8f0"/>
+  <text x="380" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#0f172a">Control Flow Graph: compute_sprint_workload(tasks, capacity_limit)</text>
+  <text x="380" y="45" text-anchor="middle" font-size="11.5" fill="#475569">N = 15 Nodes | E = 21 Edges | P = 7 Decision Nodes | V(G) = E - N + 2 = 8 | V(G) = P + 1 = 8</text>
+
+  <!-- Node 1 -->
+  <rect x="245" y="62" width="210" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="350" y="83" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e3a8a">1: total_hours=0; high_risk=0</text>
+  <line x1="350" y1="96" x2="350" y2="118" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Node 2 (Loop Header) -->
+  <polygon points="350,120 445,145 350,170 255,145" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="350" y="149" text-anchor="middle" font-size="11.5" font-weight="700" fill="#78350f">2: for task in tasks?</text>
+
+  <!-- 2 -> 3 (True) -->
+  <line x1="350" y1="170" x2="350" y2="198" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="362" y="188" font-size="10.5" font-weight="700" fill="#15803d">T</text>
+
+  <!-- 2 -> 8 (False - Exit loop) -->
+  <path d="M 445 145 L 620 145 L 620 422 L 450 422" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="530" y="139" font-size="10.5" font-weight="700" fill="#dc2626">F (loop end)</text>
+
+  <!-- Node 3 -->
+  <polygon points="350,200 445,224 350,248 255,224" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="350" y="228" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">3: status != "Done"?</text>
+
+  <!-- 3 -> 2 (False back edge) -->
+  <path d="M 255 224 L 90 224 L 90 145 L 253 145" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="165" y="218" font-size="10.5" font-weight="700" fill="#dc2626">F</text>
+
+  <!-- 3 -> 4 (True) -->
+  <line x1="350" y1="248" x2="350" y2="270" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="362" y="263" font-size="10.5" font-weight="700" fill="#15803d">T</text>
+
+  <!-- Node 4 -->
+  <rect x="245" y="272" width="210" height="32" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="350" y="292" text-anchor="middle" font-size="11" fill="#0f172a">4: hours = est; total += hours</text>
+  <line x1="350" y1="304" x2="350" y2="322" stroke="#334155" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- Node 5 -->
+  <polygon points="350,324 445,347 350,370 255,347" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="350" y="351" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">5: priority == "Critical"?</text>
+
+  <!-- 5 -> 7 (True) -->
+  <path d="M 445 347 L 545 347 L 545 385" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="488" y="341" font-size="10.5" font-weight="700" fill="#15803d">T</text>
+
+  <!-- 5 -> 6 (False) -->
+  <path d="M 255 347 L 200 347 L 200 385" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="220" y="341" font-size="10.5" font-weight="700" fill="#dc2626">F</text>
+
+  <!-- Node 6 -->
+  <polygon points="200,387 278,408 200,429 122,408" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="200" y="412" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">6: hours &gt; 20?</text>
+
+  <!-- 6 -> 7 (True) -->
+  <line x1="278" y1="408" x2="465" y2="408" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="330" y="402" font-size="10.5" font-weight="700" fill="#15803d">T</text>
+
+  <!-- 6 -> 2 (False back to loop) -->
+  <path d="M 122 408 L 55 408 L 55 145 L 253 145" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="80" y="402" font-size="10.5" font-weight="700" fill="#dc2626">F</text>
+
+  <!-- Node 7 -->
+  <rect x="467" y="388" width="135" height="32" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.5"/>
+  <text x="534" y="408" text-anchor="middle" font-size="11" fill="#0f172a">7: high_risk += 1</text>
+
+  <!-- 7 -> 2 (back edge) -->
+  <path d="M 602 404 L 660 404 L 660 112 L 350 112 L 350 118" fill="none" stroke="#64748b" stroke-dasharray="4,3" stroke-width="1.4" marker-end="url(#arr)"/>
+
+  <!-- Node 8 -->
+  <polygon points="350,432 448,454 350,476 252,454" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="350" y="458" text-anchor="middle" font-size="11" font-weight="700" fill="#78350f">8: total_hours == 0?</text>
+
+  <!-- 8 -> 9 (True) -->
+  <path d="M 252 454 L 150 454 L 150 510" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="200" y="448" font-size="10.5" font-weight="700" fill="#15803d">T</text>
+
+  <!-- Node 9 -->
+  <rect x="75" y="512" width="150" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="150" y="532" text-anchor="middle" font-size="11" fill="#14532d">9: status = "Empty"</text>
+
+  <!-- 8 -> 10 (False) -->
+  <path d="M 448 454 L 500 454 L 500 482" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="474" y="448" font-size="10.5" font-weight="700" fill="#dc2626">F</text>
+
+  <!-- Node 10 -->
+  <polygon points="500,484 606,506 500,528 394,506" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="500" y="510" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">10: total &lt;= capacity?</text>
+
+  <!-- 10 -> 14 (False) -->
+  <path d="M 606 506 L 665 506 L 665 568" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="635" y="500" font-size="10.5" font-weight="700" fill="#dc2626">F</text>
+
+  <!-- Node 14 -->
+  <rect x="590" y="570" width="150" height="32" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="665" y="590" text-anchor="middle" font-size="11" fill="#7f1d1d">14: status = "Overloaded"</text>
+
+  <!-- 10 -> 11 (True) -->
+  <path d="M 394 506 L 355 506 L 355 538" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="372" y="500" font-size="10.5" font-weight="700" fill="#15803d">T</text>
+
+  <!-- Node 11 -->
+  <polygon points="355,540 448,562 355,584 262,562" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text x="355" y="566" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350f">11: high_risk &lt;= 2?</text>
+
+  <!-- 11 -> 12 (True) -->
+  <path d="M 262 562 L 220 562 L 220 608" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="238" y="556" font-size="10.5" font-weight="700" fill="#15803d">T</text>
+
+  <!-- Node 12 -->
+  <rect x="148" y="610" width="144" height="32" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="1.5"/>
+  <text x="220" y="630" text-anchor="middle" font-size="11" fill="#14532d">12: status = "Balanced"</text>
+
+  <!-- 11 -> 13 (False) -->
+  <path d="M 448 562 L 490 562 L 490 608" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="468" y="556" font-size="10.5" font-weight="700" fill="#dc2626">F</text>
+
+  <!-- Node 13 -->
+  <rect x="422" y="610" width="136" height="32" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="490" y="630" text-anchor="middle" font-size="11" fill="#7c2d12">13: status = "Risky"</text>
+
+  <!-- Convergence to Node 15 -->
+  <path d="M 150 544 L 150 676 L 285 676" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 220 642 L 220 676 L 285 676" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <path d="M 490 642 L 490 676 L 475 676" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arr)"/>
+  <path d="M 665 602 L 665 676 L 475 676" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Node 15 -->
+  <rect x="287" y="660" width="186" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="380" y="681" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">15: return workload dict</text>
+</svg>
