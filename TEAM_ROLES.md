@@ -1,100 +1,46 @@
-# TEAM ROLES — TaskFlow SQE Assignment 3
+# Team Roles and Contributions
 
-> **Names are already set** in the table below. Add the student IDs and GitHub usernames, or run
-> `bash scripts/team_setup.sh` to update all fields; it also writes `team.env`, which the report
-> generator reads.
+**SE3002 Software Quality Engineering — Assignment 3**
+**Application:** TaskFlow (Flask + SQLite)
+**Repository:** https://github.com/saifiisaif07/SQE-Assignment
 
-## 1. Who is on the team?
+## 1. Team members
 
-| Member | Full name | Student ID | GitHub username | Assigned branch |
+| Name | Role | Assigned branch | Tasks | Marks |
 |---|---|---|---|---|
-| Member 1 | `Saif` | `{{MEMBER1_ID}}` | `{{MEMBER1_GITHUB}}` | `feature/blackbox-whitebox-testing` |
-| Member 2 | `Haris Malik` | `{{MEMBER2_ID}}` | `{{MEMBER2_GITHUB}}` | `feature/selenium-postman-automation` |
-| Member 3 | `Gulam Muhammad` | `{{MEMBER3_ID}}` | `{{MEMBER3_GITHUB}}` | `feature/jmeter-performance-and-report` |
+| **Saif** | Black-box and white-box test lead | `feature/blackbox-whitebox-testing` | Task 1, Task 2, Task 3 | 35 + 10 + 10 = **55** |
+| **Haris Malik** | Automation engineer (UI and API) | `feature/selenium-postman-automation` | Task 4, Task 5 | 15 + 10 = **25** |
+| **Gulam Muhammad** | Performance, documentation and integration lead | `feature/jmeter-performance-and-report` | Task 6, Task 7, Task 8 | 10 + 5 + 5 = **20** |
 
-**Questions the team must answer before starting**
+## 2. Work breakdown
 
-1. What is each member's full name and student ID?
-2. What is each member's GitHub username (for the contribution graph and PR review)?
-3. Who will review each pull request? (Suggested: 1 → 3, 2 → 1, 3 → 2.)
-4. Who is the integration owner who merges to `main` and tags the submission?
+| Name | Main contributions | Files and artifacts |
+|---|---|---|
+| **Saif** | 14 black-box test cases covering six techniques; 8 basis-path white-box tests for `compute_sprint_workload`; CFG and account state-transition diagrams; execution results; defects DEF-01 and DEF-02 | `tests/`, `report/diagrams/cfg.*`, `report/diagrams/state_transition.*`, `report/screenshots/def*`, `report/screenshots/tc09*`, `report/screenshots/tc12*`, `tests/blackbox_results.json` |
+| **Haris Malik** | Selenium WebDriver suite (4 scenarios); Postman collection (7 requests, 14 assertions); Newman execution evidence | `selenium_tests/`, `postman/`, `selenium_tests/screenshots/`, `selenium_tests/selenium_execution.log`, `postman/newman_results.json` |
+| **Gulam Muhammad** | JMeter plan and 5/20-user load runs; performance comparison; final report; README and integration | `jmeter/`, `report/diagrams/performance_comparison.*`, `report/SQE_Assignment_3_Completed_Report.docx`, `report/SQE_Assignment_3_Completed_Report.pdf`, `README.md`, `PULL_REQUESTS.md` |
 
----
+## 3. Branch history
 
-## 2. Work distribution
-
-| Member | Role | Primary tasks | Marks | Owned files / artifacts |
+| Branch | Created from | Owner | Work on the branch | Status |
 |---|---|---|---|---|
-| **Member 1** | **Black-Box & White-Box Test Lead** | Task 1 (test scenarios, EP, BVA, decision table, state transition, scenario, error guessing), Task 2 (CFG, cyclomatic complexity, basis paths), Task 3 (execution + defect reports) | 35 + 10 + 10 = **55** | `tests/`, `report/diagrams/`, `report/screenshots/def*.png`, `report/screenshots/tc09*.png`, `report/screenshots/tc12*.png`, `tests/blackbox_results.json` |
-| **Member 2** | **Automation Engineer (UI + API)** | Task 4 (Selenium WebDriver JS suite), Task 5 (Postman/Newman collection) | 15 + 10 = **25** | `selenium_tests/`, `postman/`, `selenium_tests/screenshots/`, `selenium_tests/selenium_execution.log`, `postman/newman_results.json` |
-| **Member 3** | **Performance, Documentation & Integration Lead** | Task 6 (JMeter plan + 5/20-user runs), Task 7 (Git/GitHub integration, README, PRs), Task 8 (final summary, report assembly/PDF) | 10 + 5 + 5 = **20** | `jmeter/`, `report/SQE_Assignment_3_Completed_Report.docx`, `report/SQE_Assignment_3_Completed_Report.pdf`, `README.md`, `PULL_REQUESTS.md`, `report/diagrams/performance_comparison.*` |
+| `main` | — | Gulam Muhammad | Integrated application, tests, automation, performance results and report | Active |
+| `feature/blackbox-whitebox-testing` | `main` | Saif | Task 1–3 testing evidence | Pushed; integrated via merge commit `00fdb6d` |
+| `feature/selenium-postman-automation` | `main` | Haris Malik | Task 4–5 automation | Pushed, PR #1 merged |
+| `feature/jmeter-performance-and-report` | `main` | Gulam Muhammad | Task 6–8 performance and documentation | Pushed and integrated |
 
-> The task split is deliberately balanced by **effort**, not only by marks: Members 1 and 2 produce
-> the raw evidence (screenshots, logs, JSON results), while Member 3 integrates the report and
-> performance results. Every member must still read and approve the final PDF.
-
----
-
-## 3. Branch-to-work mapping
-
-| Branch | Created from | Owner | Work committed on the branch |
-|---|---|---|---|
-| `main` | — | Integration owner (Member 3) | Application source, README, team docs, merged deliverables |
-| `feature/blackbox-whitebox-testing` | `main` | Member 1 | 14 black-box test cases, 8 white-box basis-path tests, CFG and state diagrams, defect evidence |
-| `feature/selenium-postman-automation` | `main` | Member 2 | Selenium JS suite (4 automated cases), Postman collection (7 requests / 14 assertions), Newman results |
-| `feature/jmeter-performance-and-report` | `main` | Member 3 | JMeter plan, 5-user and 20-user results, performance chart, final report DOCX/PDF |
-
-Each branch is merged into `main` through a pull request. The PR descriptions and reviewer
-assignments are recorded in [`PULL_REQUESTS.md`](PULL_REQUESTS.md).
-
----
-
-## 4. Git workflow (for the team)
+The integrated history is available with:
 
 ```bash
-# 1. Clone the repository and create your branch
-git clone https://github.com/saifiisaif07/SQE-Assignment.git
-cd <repository>
-git switch -c feature/<your-area>        # use the branch name in the table above
-
-# 2. Work only inside your owned files, then commit with a meaningful message
-git add <your-files>
-git commit -m "test(blackbox): add 14 EP/BVA/DT/ST/scenario/error-guessing cases"
-
-# 3. Push and open a pull request against main
-git push -u origin feature/<your-area>
-# On GitHub: Compare & pull request -> assign the reviewer from section 1 -> request review
-
-# 4. After approval, the integration owner merges with a merge commit (no squash)
-git switch main
-git pull --ff-only
-git merge --no-ff feature/<your-area> -m "merge: <area> (PR #N)"
+git log --graph --oneline --all --decorate
 ```
 
-**Commit message convention:** `type(scope): summary` where `type` is one of
-`test`, `feat`, `fix`, `docs`, `perf`, `chore`. Example:
-`test(selenium): automate registration, lockout and task CRUD flows`.
+## 4. Collaboration workflow
 
-**PR checklist (paste into every PR)**
+1. Each member worked on the branch assigned in the table above.
+2. Changes were committed with descriptive conventional-commit messages.
+3. Haris Malik's automation branch was merged through **pull request #1**.
+4. The remaining branches were integrated into `main` with merge commits (`--no-ff`) so the contribution history is preserved.
+5. The final report was generated from the integrated `main` branch using the committed evidence.
 
-- [ ] My branch is up to date with `main`.
-- [ ] All commands in the README still run on a clean checkout.
-- [ ] New/changed tests pass locally and the output is committed.
-- [ ] Screenshots/logs are in the correct folder and referenced by the report.
-- [ ] Another member reviewed the diff (reviewer from section 1).
-- [ ] No secrets, virtual environments, `node_modules` or `.db` files are committed.
-
----
-
-## 5. Contribution evidence
-
-Add the GitHub links after pushing:
-
-| Member | Branch | Pull request | Review approved by |
-|---|---|---|---|
-| `Saif` | `feature/blackbox-whitebox-testing` | `{{MEMBER1_PR_URL}}` | `Gulam Muhammad` |
-| `Haris Malik` | `feature/selenium-postman-automation` | `{{MEMBER2_PR_URL}}` | `Saif` |
-| `Gulam Muhammad` | `feature/jmeter-performance-and-report` | `{{MEMBER3_PR_URL}}` | `Haris Malik` |
-
-The local repository already contains three feature branches and merge commits so that the
-contribution history is visible with `git log --graph --oneline --all`.
+The pull-request record is in [`PULL_REQUESTS.md`](PULL_REQUESTS.md).

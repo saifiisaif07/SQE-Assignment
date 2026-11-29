@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate the completed SQE Assignment 3 report (DOCX) for TaskFlow.
 
-Reads the committed test evidence (JSON/log/JTL) and optional team.env, then writes:
+Reads the committed test evidence (JSON/log/JTL) and writes:
     report/SQE_Assignment_3_Completed_Report.docx
 """
 
@@ -39,24 +39,11 @@ def env(name: str, default: str) -> str:
 
 
 def load_team() -> dict[str, str]:
-    team = {
+    return {
         "MEMBER1_NAME": "Saif",
         "MEMBER2_NAME": "Haris Malik",
         "MEMBER3_NAME": "Gulam Muhammad",
-        "MEMBER1_ID": "—",
-        "MEMBER2_ID": "—",
-        "MEMBER3_ID": "—",
-        "MEMBER1_GITHUB": "—",
-        "MEMBER2_GITHUB": "—",
-        "MEMBER3_GITHUB": "—",
     }
-    team_file = ROOT / "team.env"
-    if team_file.exists():
-        for line in team_file.read_text().splitlines():
-            if "=" in line:
-                key, value = line.split("=", 1)
-                team[key.strip()] = value.strip()
-    return team
 
 
 TEAM = load_team()
@@ -192,6 +179,24 @@ def add_code(doc: Document, code: str, size: float = 8.3) -> None:
     doc.add_paragraph().paragraph_format.space_after = Pt(0)
 
 
+def _add_inline_runs(p, text: str, bold: bool, italic: bool,
+                     size: float | None, color: RGBColor | None) -> None:
+    """Add runs to a paragraph, rendering `backticked` spans in a monospace font."""
+    for index, segment in enumerate(text.split("`")):
+        if not segment:
+            continue
+        run = p.add_run(segment)
+        run.bold = bold
+        run.italic = italic
+        if index % 2:
+            run.font.name = "Consolas"
+            run.font.size = Pt((size or 10.5) - 0.8)
+        elif size:
+            run.font.size = Pt(size)
+        if color:
+            run.font.color.rgb = color
+
+
 def para(doc: Document, text: str = "", bold: bool = False, size: float | None = None,
          color: RGBColor | None = None, align=None, italic=False,
          space_after: float = 5, space_before: float = 0) -> None:
@@ -200,19 +205,13 @@ def para(doc: Document, text: str = "", bold: bool = False, size: float | None =
     p.paragraph_format.space_before = Pt(space_before)
     if align:
         p.alignment = align
-    run = p.add_run(text)
-    run.bold = bold
-    run.italic = italic
-    if size:
-        run.font.size = Pt(size)
-    if color:
-        run.font.color.rgb = color
+    _add_inline_runs(p, text, bold, italic, size, color)
 
 
 def bullet(doc: Document, text: str, level: int = 0) -> None:
     p = doc.add_paragraph(style="List Bullet" if level == 0 else "List Bullet 2")
     p.paragraph_format.space_after = Pt(2)
-    p.add_run(text)
+    _add_inline_runs(p, text, False, False, None, None)
 
 
 _number_counter = 0
@@ -231,7 +230,7 @@ def numbered(doc: Document, text: str) -> None:
     p.paragraph_format.left_indent = Inches(0.32)
     p.paragraph_format.first_line_indent = Inches(-0.22)
     p.paragraph_format.space_after = Pt(2)
-    p.add_run(f"{_number_counter}. {text}")
+    _add_inline_runs(p, f"{_number_counter}. {text}", False, False, None, None)
 
 
 def heading(doc: Document, text: str, level: int = 1) -> None:
@@ -299,7 +298,7 @@ TECHNIQUE_MAP = [
     ("Decision Table Testing", "Task approval and capacity policy", "Role, priority and estimated hours drive approval_status and capacity_flag.", "TC-06, TC-07, TC-08"),
     ("State Transition Testing", "Account authentication lifecycle", "Active → Locked after three failures; Locked → Active through the unlock action.", "TC-09, TC-10"),
     ("Scenario-Based Testing", "End-to-end task workflow", "Register/login → create → update → search/filter → delete.", "TC-11, TC-12"),
-    ("Error Guessing", "Whitespace and SQL wildcard inputs", "Experienced guesses: blank-looking title and `%` in the search box.", "TC-13, TC-14"),
+    ("Error Guessing", "Whitespace and SQL wildcard inputs", "Experienced guesses: blank-looking title and a bare % in the search box.", "TC-13, TC-14"),
 ]
 
 SCENARIOS = [
@@ -433,16 +432,16 @@ r = p.add_run("_" * 78)
 r.font.color.rgb = RGBColor(0xBF, 0xCF, 0xE4)
 
 members = [
-    [TEAM["MEMBER1_NAME"], TEAM["MEMBER1_ID"], TEAM["MEMBER1_GITHUB"], "Black-box & white-box test lead"],
-    [TEAM["MEMBER2_NAME"], TEAM["MEMBER2_ID"], TEAM["MEMBER2_GITHUB"], "Automation engineer (Selenium + Postman)"],
-    [TEAM["MEMBER3_NAME"], TEAM["MEMBER3_ID"], TEAM["MEMBER3_GITHUB"], "Performance, documentation & integration"],
+    [TEAM["MEMBER1_NAME"], "Black-box and white-box test lead"],
+    [TEAM["MEMBER2_NAME"], "Automation engineer (Selenium and Postman)"],
+    [TEAM["MEMBER3_NAME"], "Performance, documentation and integration"],
 ]
 add_table(
     doc,
-    ["Group member", "Student ID", "GitHub", "Role"],
+    ["Group member", "Role"],
     members,
-    widths=[1.65, 1.05, 1.25, 2.45],
-    font_size=9,
+    widths=[1.9, 4.45],
+    font_size=9.5,
 )
 p = doc.add_paragraph()
 p.paragraph_format.space_before = Pt(18)
@@ -468,7 +467,7 @@ p.paragraph_format.space_after = Pt(2)
 r = p.add_run("Submission date: ")
 r.bold = True
 r.font.size = Pt(10.5)
-r = p.add_run("28 November 2026")
+r = p.add_run("29 November 2026")
 r.font.size = Pt(10.5)
 
 p = doc.add_paragraph()
@@ -589,8 +588,8 @@ para(doc,
      "experience-based techniques, then automated representative cases at the UI and API levels. "
      "The evidence is reproducible: the repository contains the test code, the raw results, the "
      "screenshots, the JMeter JTL files and the generated report. The work was split across three "
-     "members as documented in TEAM_ROLES.md, with one feature branch and one pull request per "
-     "member.")
+     "members as documented in TEAM_ROLES.md, with one feature branch per member and the changes "
+     "integrated into main.")
 
 # ---------------------------------------------------------------- Task 1
 doc.add_page_break()
@@ -1170,20 +1169,21 @@ para(doc,
      "the history.")
 add_table(
     doc,
-    ["Member", "Role", "Branch", "Contributions", "Reviewer"],
+    ["Member", "Role", "Branch", "Contributions"],
     [
-        [TEAM["MEMBER1_NAME"], "Black-box & white-box lead", "feature/blackbox-whitebox-testing", "14 black-box cases, 8 basis-path tests, CFG/state diagrams, blackbox results and defect screenshots", TEAM["MEMBER3_NAME"]],
-        [TEAM["MEMBER2_NAME"], "Automation engineer", "feature/selenium-postman-automation", "Selenium JS suite, 4 screenshots, execution log, Postman collection and Newman report", TEAM["MEMBER1_NAME"]],
-        [TEAM["MEMBER3_NAME"], "Performance & documentation", "feature/jmeter-performance-and-report", "JMeter plan, 5/20-user results, performance chart, report DOCX/PDF, README and PR log", TEAM["MEMBER2_NAME"]],
+        [TEAM["MEMBER1_NAME"], "Black-box & white-box lead", "feature/blackbox-whitebox-testing", "14 black-box cases, 8 basis-path tests, CFG/state diagrams, blackbox results and defect screenshots"],
+        [TEAM["MEMBER2_NAME"], "Automation engineer", "feature/selenium-postman-automation", "Selenium JS suite, 4 screenshots, execution log, Postman collection and Newman report"],
+        [TEAM["MEMBER3_NAME"], "Performance & documentation", "feature/jmeter-performance-and-report", "JMeter plan, 5/20-user results, performance chart, report DOCX/PDF and README"],
     ],
-    widths=[1.25, 1.2, 1.55, 1.95, 0.9],
+    widths=[1.15, 1.15, 1.55, 2.75],
     font_size=7.9,
 )
 para(doc,
-     "The PR descriptions, checklists and review assignments are recorded in PULL_REQUESTS.md. Every "
-     "member's branch contains a meaningful commit (not a cosmetic change), and the README explains how "
-     "to set up and run every artifact. The GitHub links and PR URLs are added to TEAM_ROLES.md after "
-     "pushing the repository.")
+     "The pull request and branch history is recorded in PULL_REQUESTS.md. Each feature branch was "
+     "integrated into main with --no-ff merge commits so every integration point stays visible, and "
+     "Haris Malik's automation branch was additionally reviewed and merged through GitHub pull "
+     "request #1. Every member's branch contains a meaningful commit, and the README explains how to "
+     "set up and run every artifact.")
 
 heading(doc, "8.2 Workflow", 2)
 reset_numbering()
@@ -1199,9 +1199,9 @@ for step in [
 
 heading(doc, "8.3 Contribution evidence", 2)
 para(doc,
-     "The local history can be inspected with `git log --graph --oneline --all --decorate`; it shows "
-     "three feature branches, three integration merges and the per-member commit authors. The "
-     "contribution table above is the human-readable summary required for the submission. The "
+     "The repository history can be inspected with `git log --graph --oneline --all --decorate`; it "
+     "shows each member's feature branch and the merge commits that integrated the work into main. "
+     "The contribution table above is the human-readable summary required for the submission. The "
      "repository is self-contained: a fresh clone plus the commands in Appendix B reproduces every "
      "result in this report.")
 
@@ -1327,16 +1327,16 @@ add_table(
     ["Artifact", "Path", "Produced by"],
     [
         ["Application source", "app/app.py, app/logic.py, app/templates/", "Base project"],
-        ["Black-box test design and execution", "tests/execute_blackbox_cases.js, tests/blackbox_results.json", "Member 1"],
-        ["White-box test suite", "tests/test_whitebox.py", "Member 1"],
-        ["CFG and state diagrams", "report/diagrams/cfg.svg/.png, state_transition.svg/.png", "Member 1"],
-        ["Defect screenshots", "report/screenshots/def01_*.png, def02_*.png", "Member 1"],
-        ["Selenium suite and evidence", "selenium_tests/run_tests.js, screenshots/, selenium_execution.log", "Member 2"],
-        ["Postman collection and results", "postman/TaskFlow_API.postman_collection.json, newman_results.json", "Member 2"],
-        ["JMeter plan and results", "jmeter/TaskFlow_LoadTest.jmx, results_*.jtl, report_*/", "Member 3"],
-        ["Performance chart", "report/diagrams/performance_comparison.svg/.png", "Member 3"],
-        ["Final report", "report/SQE_Assignment_3_Completed_Report.docx/.pdf", "Member 3"],
-        ["Team and PR docs", "TEAM_ROLES.md, PULL_REQUESTS.md, README.md", "Member 3 + reviewers"],
+        ["Black-box test design and execution", "tests/execute_blackbox_cases.js, tests/blackbox_results.json", "Saif"],
+        ["White-box test suite", "tests/test_whitebox.py", "Saif"],
+        ["CFG and state diagrams", "report/diagrams/cfg.svg/.png, state_transition.svg/.png", "Saif"],
+        ["Defect screenshots", "report/screenshots/def01_*.png, def02_*.png", "Saif"],
+        ["Selenium suite and evidence", "selenium_tests/run_tests.js, screenshots/, selenium_execution.log", "Haris Malik"],
+        ["Postman collection and results", "postman/TaskFlow_API.postman_collection.json, newman_results.json", "Haris Malik"],
+        ["JMeter plan and results", "jmeter/TaskFlow_LoadTest.jmx, results_*.jtl, report_*/", "Gulam Muhammad"],
+        ["Performance chart", "report/diagrams/performance_comparison.svg/.png", "Gulam Muhammad"],
+        ["Final report", "report/SQE_Assignment_3_Completed_Report.docx/.pdf", "Gulam Muhammad"],
+        ["Team and PR docs", "TEAM_ROLES.md, PULL_REQUESTS.md, README.md", "Gulam Muhammad"],
     ],
     widths=[1.8, 3.6, 1.3],
     font_size=8.4,

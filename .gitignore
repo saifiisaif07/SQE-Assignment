@@ -7,4 +7,3 @@ __pycache__/
 *.sqlite
 *.log
 !selenium_tests/selenium_execution.log
-team.env

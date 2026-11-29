@@ -13,17 +13,13 @@ final report.
 
 ## 1. Team and work split
 
-See [`TEAM_ROLES.md`](TEAM_ROLES.md) for names, roles, branch ownership and the PR review
-matrix. In short:
+See [`TEAM_ROLES.md`](TEAM_ROLES.md) for the complete contribution breakdown and branch history.
 
 | Name | Role | Branch |
 |---|---|---|
 | Saif | Black-box & white-box test lead | `feature/blackbox-whitebox-testing` |
 | Haris Malik | Automation engineer (Selenium + Postman) | `feature/selenium-postman-automation` |
 | Gulam Muhammad | Performance, documentation & integration | `feature/jmeter-performance-and-report` |
-
-> The names are set in `TEAM_ROLES.md` and `team.env`. Add student IDs / GitHub usernames with
-> `bash scripts/team_setup.sh` if needed.
 
 ---
 
@@ -75,7 +71,6 @@ report/
   SQE_Assignment_3_Completed_Report.docx
   SQE_Assignment_3_Completed_Report.pdf
 scripts/
-  team_setup.sh               Interactive team-name setup
   generate_report.py          Regenerates the DOCX report from the result files
 README.md
 TEAM_ROLES.md
@@ -191,8 +186,8 @@ HTML dashboards.
 libreoffice --headless --convert-to pdf --outdir report report/SQE_Assignment_3_Completed_Report.docx
 ```
 
-The generator reads `team.env` (created by `scripts/team_setup.sh`) if present, otherwise it
-uses the default names `Saif`, `Haris Malik` and `Gulam Muhammad`.
+The generator uses the author names defined in `scripts/generate_report.py` (`Saif`,
+`Haris Malik`, `Gulam Muhammad`). Update those defaults if the report is reused by another group.
 
 ---
 
@@ -220,25 +215,25 @@ Full details, reproduction steps and screenshots are in the report (Task 3).
 
 ## 8. Git and GitHub collaboration
 
-The local repository contains `main` plus three feature branches. Each feature branch was
-merged with `--no-ff` so the contribution history is preserved:
+The repository is published at <https://github.com/saifiisaif07/SQE-Assignment>. `main` holds the
+integrated application, evidence and report, and each member's work is preserved on its own
+feature branch:
+
+| Branch | Owner | Contents |
+|---|---|---|
+| `main` | Integration | Application, committed evidence, report and team docs |
+| `feature/blackbox-whitebox-testing` | Saif | Task 1–3 testing evidence |
+| `feature/selenium-postman-automation` | Haris Malik | Task 4–5 Selenium and Postman automation |
+| `feature/jmeter-performance-and-report` | Gulam Muhammad | Task 6–8 performance runs and report |
+
+Branches were integrated with `--no-ff` merge commits, so the contribution history stays visible:
 
 ```bash
 git log --graph --oneline --all --decorate
 git branch -a
 ```
 
-To publish and create the real pull requests:
-
-```bash
-git remote add origin https://github.com/saifiisaif07/SQE-Assignment.git
-git push -u origin main
-git push -u origin feature/blackbox-whitebox-testing \
-                 feature/selenium-postman-automation \
-                 feature/jmeter-performance-and-report
-```
-
-Then open three PRs using the descriptions in [`PULL_REQUESTS.md`](PULL_REQUESTS.md).
+The pull-request and integration record is in [`PULL_REQUESTS.md`](PULL_REQUESTS.md).
 
 ---
 
@@ -248,9 +243,9 @@ Then open three PRs using the descriptions in [`PULL_REQUESTS.md`](PULL_REQUESTS
 - [x] Selenium JavaScript sources (`selenium_tests/`)
 - [x] Exported Postman collection + Newman results (`postman/`)
 - [x] JMeter test plan + results (`jmeter/`)
-- [x] GitHub repository link and contribution history (add the remote link above)
+- [x] GitHub repository link and contribution history — <https://github.com/saifiisaif07/SQE-Assignment>
 - [x] README with setup and execution instructions
-- [x] Team roles and PR descriptions (`TEAM_ROLES.md`, `PULL_REQUESTS.md`)
+- [x] Team roles and pull-request record (`TEAM_ROLES.md`, `PULL_REQUESTS.md`)
 
 ---
 
