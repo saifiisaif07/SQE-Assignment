@@ -16,11 +16,11 @@ final report.
 See [`TEAM_ROLES.md`](TEAM_ROLES.md) for names, roles, branch ownership and the PR review
 matrix. In short:
 
-| Member | Role | Branch |
+| Name | Role | Branch |
 |---|---|---|
-| Member 1 | Black-box & white-box test lead | `feature/blackbox-whitebox-testing` |
-| Member 2 | Automation engineer (Selenium + Postman) | `feature/selenium-postman-automation` |
-| Member 3 | Performance, documentation & integration | `feature/jmeter-performance-and-report` |
+| Saif | Black-box & white-box test lead | `feature/blackbox-whitebox-testing` |
+| Haris Malik | Automation engineer (Selenium + Postman) | `feature/selenium-postman-automation` |
+| Gulam Muhammad | Performance, documentation & integration | `feature/jmeter-performance-and-report` |
 
 > The names are set in `TEAM_ROLES.md` and `team.env`. Add student IDs / GitHub usernames with
 > `bash scripts/team_setup.sh` if needed.
@@ -192,7 +192,7 @@ libreoffice --headless --convert-to pdf --outdir report report/SQE_Assignment_3_
 ```
 
 The generator reads `team.env` (created by `scripts/team_setup.sh`) if present, otherwise it
-uses `Member 1/2/3` placeholders.
+uses the default names `Saif`, `Haris Malik` and `Gulam Muhammad`.
 
 ---
 
