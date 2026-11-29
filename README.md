@@ -185,6 +185,7 @@ HTML dashboards.
 ### Regenerate the report
 
 ```bash
+.venv/bin/pip install python-docx        # one-time: the generator needs python-docx
 .venv/bin/python scripts/generate_report.py
 # writes report/SQE_Assignment_3_Completed_Report.docx
 libreoffice --headless --convert-to pdf --outdir report report/SQE_Assignment_3_Completed_Report.docx
